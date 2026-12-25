@@ -36,7 +36,9 @@ var Brand = platform.Brand{
 		{Href: "/app/recordings", Label: "Recordings", Icon: "folder", Min: "viewer"}, {Href: "/app/record", Label: "Record", Icon: "mic", Min: "editor"}, {Href: "/app/notes", Label: "Notes", Icon: "file", Min: "viewer"}, {Href: "/app/search", Label: "Search", Icon: "search", Min: "viewer"}, {Href: "/app/shares", Label: "Links", Icon: "share", Min: "viewer"},
 		{Href: "/app/templates", Label: "Templates", Icon: "layers", Min: "viewer"}, {Href: "/app/terms", Label: "Word list", Icon: "book", Min: "viewer"}, {Href: "/app/keeping", Label: "Keeping", Icon: "clock", Min: "viewer"}, {Href: "/app/speech", Label: "Speech service", Icon: "cpu", Min: "manager"},
 	},
-	Metrics:   map[string]string{"minutes": "transcribed minutes", "fills": "notes by a model"},
+	Metrics: map[string]string{"minutes": "transcribed minutes", "fills": "notes by a model"},
+	Post: platform.Post{Title: "Listen once, well", Summary: "How to turn an hour of talk into one page.",
+		Body: "Nobody listens to a recording twice. So the first time has to be enough.\n\nCorrect names and special terms first, because every later step builds on them. Then mark three things only: what was decided, who does something and what stayed open. Leave out the order in which it was said. The reader wants to know the result and not the way the talk wandered.\n\nKeep the link back to the sound for sentences that somebody might dispute. In Faircopy a note can lead to the place in the recording where it was said."},
 	About:     []string{"A recording is the easiest thing to make and the hardest to use. An hour of talk takes an hour to hear again, so most recordings are never opened twice.", "A fair copy is the clean version somebody writes out after the rough one. That is the job here: take the finished recording, get the words right, put them under headings that suit the occasion, and keep the way back to the sound, so that anybody can check it."},
 	DocsIntro: "Send recordings, start transcripts, fetch subtitles and create notes through the REST API. A key sees what the person who created it can see.",
 }
