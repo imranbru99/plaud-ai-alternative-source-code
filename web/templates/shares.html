@@ -1,0 +1,2 @@
+{{define "page"}}{{template "apptop" .}}<p class="note" style="max-width:70ch">Links you made for people outside the workspace. A link stops on its last day, when you withdraw it, when its recording is deleted, and when you leave the workspace.</p>{{range .Rows}}{{template "linkrow" .}}{{else}}<p class="empty">No links yet. Open a recording and choose Sharing.</p>{{end}}
+{{template "append" .}}{{end}}

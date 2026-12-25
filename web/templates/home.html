@@ -1,0 +1,16 @@
+{{define "page"}}{{template "pubtop" .}}<section class="wrap hero"><h1>Make a fair copy of what was said</h1><p class="lead">Faircopy turns a finished recording into a transcript and a structured note. Every line of the note leads back to the second where it was spoken. It runs on your own server.</p><p class="row"><a class="btn" href="/register">Add a recording</a><a class="btn ghost" href="{{.Brand.Repo}}">Read the source</a></p></section>
+<section class="wrap sample" aria-label="Example"><svg class="wave" id="herowave" viewBox="0 0 1100 110" preserveAspectRatio="none" aria-hidden="true"></svg><div class="sheet"><h3>Condition of the roof</h3><p>I count 23 slates missing above the slipway, and the batten under them is rotten for about 3 metres. <span class="at">0:16</span></p><p>There is an old crack near the west end, about 40 centimetres long. <span class="at">0:45</span></p><h3>Danger</h3><p>The slates above the door are loose. <span class="at">0:31</span></p><h3>Next steps</h3><p>I'll write to Penhale Slate tomorrow and ask for a price for 60 pieces. <span class="at">1:11</span></p></div></section>
+<div class="wrap"><img class="shot" src="/static/shot.jpg" alt="A recording with its waveform, transcript, marks and notes" width="1400" height="875"></div>
+<section class="wrap pair"><div><h2>Correct it while you listen</h2><p>The word being spoken is lit in the transcript. Click any word to hear it again. Fix a misheard name once and give it to the word list, so the next transcript gets it right.</p></div><div class="sheet lines"><div class="line1 turn u0"><span class="t">0:16</span><div><b>Tom Arden</b><p>I count 23 slates missing above the slipway, and the <mark>batten</mark> under them is rotten for about 3 metres.</p></div></div><div class="line1 turn u1"><span class="t">0:24</span><div><b>Priya Lane</b><p>That is worse than the report said.</p></div></div></div></section>
+<section class="wrap pair"><div><h2>Yours until you share it</h2><p>A new recording is visible to you alone, not to managers and not to the workspace owner. Share it with one colleague or everybody, for reading or for correcting. Links for people outside have an end date and can leave out the sound.</p><p>Delete a recording and its sound, transcript, notes, search entries and links go with it.</p></div><div class="sheet"><h3>Consent stays with the recording</h3><p>Agreed in writing. Release form signed. The name of the priest stays out.</p><h3>Fate</h3><p>The sound will be deleted after 90 days. The text stays.</p></div></section>
+<section class="wrap"><h2>What is inside</h2><div class="feats">{{range .Brand.Features}}<section><h3>{{.Title}}</h3><p>{{.Text}}</p></section>{{end}}</div></section>
+<section class="wrap pair"><div><h2>Connect it to your own tools</h2><p>Send recordings in parts, start a transcript with the speech service you choose, and fetch subtitles or finished notes.</p><p><a href="/docs">Read the API documentation</a></p></div><pre>GET /api/v1/notes/4?format=md
+
+## Danger
+- The slates above the door
+  are loose. (0:31)
+
+## Orders and next steps
+- I'll put up a barrier
+  today. (0:38)</pre></section>
+<section class="wrap"><h2>Plans</h2>{{template "plans" .}}</section>{{template "pubend" .}}{{end}}

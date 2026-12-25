@@ -1,0 +1,2 @@
+{{define "page"}}{{template "apptop" .}}<div class="row between" style="margin-bottom:14px"><nav class="tabs" style="margin:0" aria-label="Note"><a href="/app/notes/{{.N.id}}">Document</a><a href="/app/notes/{{.N.id}}/map" aria-current="page">Map</a><a href="/app/recordings/{{.R.id}}">Recording</a></nav><a class="btn small ghost" href="/app/notes/{{.N.id}}/map.svg">Download SVG</a></div><div class="mapbox">{{.Map}}</div><p class="note" style="margin-top:12px">Click a line to hear it in the recording.</p>
+{{template "append" .}}{{end}}
