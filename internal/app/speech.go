@@ -499,7 +499,7 @@ func (x connection) send(ctx context.Context, sound []byte, kind, ext, lang, hin
 		return nil, &speechFailure{text: "The answer of the speech service broke off.", passing: true}
 	}
 	if rs.StatusCode != 200 {
-		slog.Warn("speech service refused the request", "status", rs.StatusCode, "answer", platform.Trunc(300, string(raw)))
+		slog.Warn("speech service refused the request", "status", rs.StatusCode, "bytes", len(raw))
 		f := &speechFailure{text: fmt.Sprintf("The speech service answered with error %d", rs.StatusCode), status: rs.StatusCode, passing: rs.StatusCode == 429 || rs.StatusCode >= 500}
 		switch rs.StatusCode {
 		case 401, 403:
