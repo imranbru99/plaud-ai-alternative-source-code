@@ -35,7 +35,7 @@ func (a *App) publicRoutes() {
 		return c.Render("status", Row{"Title": "System status", "DB": a.DB.Ping() == nil, "Uptime": time.Since(a.started).Round(time.Second).String(), "Mail": a.Cfg.SMTPHost != "", "Model": a.Cfg.LLMBase != "", "Speech": os.Getenv("SPEECH_BASE_URL") != ""})
 	})
 	a.Public("GET /blog", func(c *Ctx) error {
-		rs, err := a.DB.All("SELECT * FROM posts WHERE published=1 ORDER BY id DESC")
+		rs, err := a.DB.All("SELECT * FROM posts WHERE published=1 ORDER BY created_at DESC,id DESC")
 		if err != nil {
 			return err
 		}
